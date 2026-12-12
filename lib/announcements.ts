@@ -1,10 +1,9 @@
 // Pure helpers for announcements, kept free of "use server" and React so the check file can
 // run them under plain Node (lib/announcements.check.mts).
 
-// `@username`, how the backend writes mentions. Usernames may contain `.`, `+` and `-`, but
-// not end with one, so a full stop after a mention isn't part of it. Not after a letter or
-// digit, so an email address is left alone. Must match HANDLE in the backend.
-const MENTION = /(?<![\p{L}\p{N}_])@([\p{L}\p{N}_](?:[\p{L}\p{N}_.+-]*[\p{L}\p{N}_])?)/gu;
+// `@username`, matching the backend's UsernameValidator. Not after a letter or digit, so an
+// email address is left alone.
+const MENTION = /(?<![\p{L}\p{N}_])@([A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)/gu;
 
 export interface Mention {
   name: string;

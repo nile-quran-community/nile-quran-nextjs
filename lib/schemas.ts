@@ -54,7 +54,15 @@ export const signupSchema = z.object({
   firstName: nameSchema("الاسم الأول"),
   lastName: nameSchema("اسم العائلة"),
   email: emailSchema,
-  username: z.string().trim().min(1, "اسم المستخدم مطلوب"),
+  // Same rule as the backend's UsernameValidator
+  username: z
+    .string()
+    .trim()
+    .min(1, "اسم المستخدم مطلوب")
+    .regex(
+      /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$/,
+      "حروف إنجليزية وأرقام والرموز . _ - فقط، ويبدأ وينتهي بحرف أو رقم",
+    ),
   referrer: z.string().trim().min(1, "يجب اختيار جهة الإحالة"),
   discordId: discordIdSchema,
   password: passwordSchema,

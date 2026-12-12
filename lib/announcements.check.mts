@@ -54,12 +54,12 @@ assert.equal(
 );
 
 assert.equal(
-  replaceMentions("@omarkhled.me و @a-b+c", {
+  replaceMentions("@omarkhled.me و @a_b-c", {
     "omarkhled.me": { name: "عمر", username: "omarkhled.me" },
-    "a-b+c": { name: "أ", username: "a-b+c" },
+    "a_b-c": { name: "أ", username: "a_b-c" },
   }),
-  "[عمر](/profile/omarkhled.me) و [أ](/profile/a-b%2Bc)",
-  "usernames can contain . + -",
+  "[عمر](/profile/omarkhled.me) و [أ](/profile/a_b-c)",
+  "usernames can contain . _ -",
 );
 assert.equal(
   replaceMentions("شكرًا @ali.", { ali: aliMention }),
