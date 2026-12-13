@@ -53,6 +53,20 @@ assert.equal(
   "brackets in a name can't break out of the link text",
 );
 
+assert.equal(
+  replaceMentions("@omarkhled.me و @a_b-c", {
+    "omarkhled.me": { name: "عمر", username: "omarkhled.me" },
+    "a_b-c": { name: "أ", username: "a_b-c" },
+  }),
+  "[عمر](/profile/omarkhled.me) و [أ](/profile/a_b-c)",
+  "usernames can contain . _ -",
+);
+assert.equal(
+  replaceMentions("شكرًا @ali.", { ali: aliMention }),
+  "شكرًا [علي أحمد](/profile/ali).",
+  "a full stop after a mention isn't part of it",
+);
+
 // --- mentionHandles: the distinct usernames a body mentions ---
 assert.deepEqual(mentionHandles("@ali و @mona و @ali، بريد a@b.com"), ["ali", "mona"]);
 assert.deepEqual(mentionHandles("بلا إشارات"), []);
